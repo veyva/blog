@@ -373,6 +373,7 @@ const materializeTextColorForWechat = ($) => {
     : rootColorRaw;
 
   const walk = (element, inheritedColor) => {
+    if ((element.tagName || "").toLowerCase() === "svg") return;
     const node = $(element);
     const ownColorRaw = (node.css("color") || "").trim();
     const ownColor = isUnresolvedColorValue(ownColorRaw) ? null : ownColorRaw;
@@ -457,7 +458,7 @@ const scaleSvgCoordinates = (fragment, factor) => {
       `${open}${scaleNumberText(box, factor)}${close}`,
     )
     .replace(
-      /(\s(?:x|y|width|height|rx|ry|r|cx|cy|stroke-width)=")([^"]*)(")/gi,
+      /(\s(?:x|y|width|height|rx|ry|r|cx|cy|stroke-width|font-size)=")([^"]*)(")/gi,
       (_m, open, value, close) =>
         `${open}${scaleNumberText(value, factor)}${close}`,
     );
